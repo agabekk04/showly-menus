@@ -1,0 +1,32 @@
+name: pull-menu
+on:
+  schedule:
+    - cron: '23 */2 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: pull-menu
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: menu
+        run: |
+          W=$(mktemp -d)
+          curl -fsS --retry 6 --retry-delay 20 --retry-all-errors --max-time 90 -D $W/h -o $W/s.zip https://pos.showlytm.store/api/v1/public/edge/snapshot.zip
+          want=$(tr -d '\r' < $W/h | sed -n 's/^[Xx]-[Ee]dge-[Ss]ha256: *//p' | head -1)
+          [ "$want" = "$(sha256sum $W/s.zip | cut -d' ' -f1)" ]
+          unzip -q $W/s.zip -d $W/x
+          test -f $W/x/version.json
+          test -n "$(find $W/x -mindepth 2 -maxdepth 2 -name index.html)"
+          echo menus.showlytm.store > $W/x/CNAME
+          find $W/x -name '*.html' -exec sed -i 's#https://go\.showlytm\.store#https://menus.showlytm.store#g' {} +
+          git ls-files -z | grep -zv -e '^\.github/' -e '^README' | xargs -0r rm -f --
+          cp -a $W/x/. .
+          git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name=showly-edge -c user.email=edge@showlytm.store commit -qm menu
+          git push -q
