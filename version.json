@@ -1,0 +1,36 @@
+{
+ "built_at": "2026-12-23T11:35:15.871Z",
+ "venues": [
+  {
+   "venue": "hezzet0101",
+   "slug": "hezzet0101",
+   "revision": "m3625-552-1797088899111-26.374.292-p274.1797245942700"
+  },
+  {
+   "venue": "bayhan",
+   "slug": "bayhan",
+   "revision": "m2955-424-1794980653936-39.385.0-p0.946666800000"
+  },
+  {
+   "venue": "amul",
+   "slug": "amul",
+   "revision": "m3656-110-1795699651053-13.97.126-p107.1797345851532"
+  },
+  {
+   "venue": "katmer",
+   "slug": "katmer",
+   "revision": "m4951-243-1798020729977-12.231.7-p226.1798020846792"
+  },
+  {
+   "venue": "katmer-premium",
+   "slug": "katmer-premium",
+   "revision": "m5487-256-1798020857689-13.243.6-p239.1798020847075"
+  },
+  {
+   "venue": "zamana-kafe",
+   "slug": "zamana-kafe",
+   "revision": "m5559-278-1798023032406-29.249.6-p251.1798020847257"
+  }
+ ],
+ "stale_min": 720
+}
